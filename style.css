@@ -1,0 +1,199 @@
+/* 1. Настраиваем тело страницы (общий фон и шрифт) */
+body{
+    background-color: #f4f4f9;
+    font-family: 'Roboto', sans-serif;
+    color: #333333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header{
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+  
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    /*включаем flexbox*/
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    text-align: left;
+
+}
+
+
+header img{
+    flex-shrink: 0; /* Запрет на сжатие картинки */
+
+}
+
+img{
+    border-radius: 50%;
+    border: 5px solid #fff;
+}
+
+
+
+h1{
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+h2{
+    font-size: 22px;
+    font-weight: 700;
+    color: #444;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+a{
+    color:#3498db;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+    color: #e74c3c;
+}
+
+.card{
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td{
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th{
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+p, li, td{
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.btn{
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover{
+    background-color: #2980b9;
+}
+
+.btn:active{
+    transform: scale(0.98);
+}
+
+
+/* === СТИЛИ ФОРМЫ === */
+/* Выбираем все текстовые поля и область письма */
+input[type="text"], 
+input[type="email"],
+textarea{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin-top:  6px;
+    margin-bottom: 16px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* При клике в поле (фокус) рамка становится синей */
+input:focus,
+textarea:focus{
+    border-color: #3498db;
+     outline: none;
+} 
+
+label{
+    font-weight: bold;
+    color: #444;
+}
+
+textarea{
+    resize: vertical;
+}
+
+
+/* === СТИЛИ ДЛЯ НАВЫКОВ (TAGS) === */
+
+/* Настраиваем сам контейнер списка (ul) */
+
+.card ul{
+    list-style: none; /* Убираем точки */
+    padding: 0;
+
+    /* Flexbox магия */
+    display: flex;
+    flex-wrap: wrap; /* Если навыков будет много, они перепрыгнут на новую строку */
+    gap:  10px
+}
+
+/* Настраиваем каждый навык (li) */
+.card ul li{
+    background-color: #e1ecf4;
+    color: #39739d;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #daeaf5;
+}
+
+/* === АДАПТИВНОСТЬ (МОБИЛЬНАЯ ВЕРСИЯ) === */
+
+/* Правила внутри сработают ТОЛЬКО если ширина экрана меньше 600px */
+@media (max-width: 600px){
+    /* 1. Перестраиваем шапку */
+    header{
+        flex-direction: column; /* Ставим элементы друг под друга */
+        text-align: center; /* Возвращаем центрирование текста */
+        padding: 20px;
+    }
+
+    h1{
+        font-size: 26px;
+    }
+/* 3. Делаем таблицу прокручиваемой, если она не влезает */
+    /* Это лайфхак для таблиц на телефоне */
+    section{
+        overflow-x: auto; /* Горизонтальный скролл, если контент шире экрана */
+    }
+
+}
+
